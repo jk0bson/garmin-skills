@@ -6,7 +6,7 @@ open "$SDK/ConnectIQ.app"; sleep 8
 "$SDK/monkeydo" app.prg fr165 > run.log 2>&1 &      # wait ~14 s; the window title shows the device
 ```
 
-The process is called `simulator` for System Events. The same `current-sdk.cfg` lives in `%APPDATA%\Garmin\ConnectIQ\` on Windows and `~/.Garmin/ConnectIQ/` on Linux (not verified here).
+The process is called `simulator` for System Events. The same `current-sdk.cfg` lives in `%APPDATA%\Garmin\ConnectIQ\` on Windows (not verified here) and `~/.Garmin/ConnectIQ/` on Linux ([linux.md](linux.md)).
 
 ## Menus
 
@@ -62,15 +62,20 @@ Move the window to a fixed position first so every capture has the same crop.
 
 ## Windows and Linux
 
-Not verified here (this skill was written on macOS). From the SDK docs and Connect IQ's own file layout:
+**Linux:** verified headless (Xvfb + xdotool + ImageMagick), with launch, buttons, touch, menus, Activity Data, FIT playback and unit tests. See [linux.md](linux.md).
+
+**Windows:** not verified here. From the SDK docs and Connect IQ's own file layout:
 
 | | Windows | Linux |
 |---|---|---|
-| Active SDK path | `%APPDATA%\Garmin\ConnectIQ\current-sdk.cfg` | `~/.Garmin/ConnectIQ/current-sdk.cfg` |
-| Simulator | `bin\simulator.exe` | `bin/simulator` |
-| Run an app | `monkeydo.bat app.prg fr165` | `monkeydo app.prg fr165` |
+| Active SDK path | `%APPDATA%\Garmin\ConnectIQ\current-sdk.cfg` | `~/.Garmin/ConnectIQ/current-sdk.cfg` (verified) |
+| Simulator | `bin\simulator.exe` | `bin/simulator` (verified) |
+| Run an app | `monkeydo.bat app.prg fr165` | `monkeydo app.prg fr165` (verified) |
 
-The menu and mouse driving above uses System Events and `CGEventPost`: it works on macOS only. On Windows or Linux, click the simulator by hand or with a tool of that system.
+The menu and mouse driving above uses System Events and `CGEventPost`, so it works on macOS only. On Windows, click the simulator by hand or with a tool of that system.
+
+## More simulator details (seen on macOS)
+
 - Quitting with `pkill` loses recent `Application.Storage` writes (a running stopwatch came back at 0:00); to test persistence quit the app with BACK, then relaunch. Storage looked separate per device here (FR165, FR255S and fēnix 9 Pro each had their own timers), not shared as an older note said.
 - To fake a phone setting change, patch the float in `$TMPDIR/com.garmin.connectiq/GARMIN/APPS/SETTINGS/<APP>.SET` (values are big-endian float32, after a key table), then relaunch the app. Settings > Trigger App Settings did not reload the edited file, so it only proves nothing changed.
 - Venu 3 and vívoactive 5 expose only `enter`, `menu`, `esc` (no UP/DOWN): swipes and taps are the whole navigation there.

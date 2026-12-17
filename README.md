@@ -12,7 +12,7 @@ Everything here comes from shipping real apps — a running data field, two watc
 |---|---|
 | [**garmin-app**](skills/garmin-app/SKILL.md) | Writes and reviews Monkey C that survives real watches: **touch vs button input**, **optional `Activity.Info` fields**, **data field layouts**, **sensor edge cases**, **settings**, **memory limits** and **unit tests that compile**. |
 | [**garmin-design**](skills/garmin-design/SKILL.md) | Makes one design read well on **nine screen sizes**, with **AMOLED and 64-color MIP palettes**, **bitmap fonts**, **labels that fit in every language**, smooth **arcs** and **icons**. |
-| [**garmin-simulator**](skills/garmin-simulator/SKILL.md) | Drives the Connect IQ simulator on macOS: **menus and buttons**, **data field layouts**, **heart-rate zones**, **FIT playback of a realistic run**, **multi-device audits** and **store captures**. |
+| [**garmin-simulator**](skills/garmin-simulator/SKILL.md) | Drives the Connect IQ simulator on macOS, and headless on Linux (Xvfb): **menus and buttons**, **data field layouts**, **heart-rate zones**, **FIT playback of a realistic run**, **multi-device audits** and **store captures**. |
 | [**garmin-store**](skills/garmin-store/SKILL.md) | Prepares a listing that passes the upload form first time: **limits**, **descriptions**, **composed 900×900 images**, **GIF first**, **categories**, **free vs paid** and **reviews**. |
 | [**garmin-release**](skills/garmin-release/SKILL.md) | The pre-publication checklist in order: **export for every device**, **memory on the tightest watch**, **font audit**, **captures**, **store images**, **final listing check**, and a working protocol that ends in a **Verified / Not verified** report. |
 
@@ -60,7 +60,7 @@ npx skills add jk0bson/garmin-skills
 
 ## Requirements
 
-The Connect IQ SDK and devices (SDK Manager). The simulator skill assumes macOS (`osascript`, `screencapture`). The scripts need Python 3; `bitmap_fonts.py`, `check_listing.py` and `store_assets.py` also need Pillow.
+The Connect IQ SDK and devices (SDK Manager). The simulator skill drives macOS with `osascript` and `screencapture`, and Linux with Xvfb, `xdotool`, ImageMagick and `jq`. The scripts need Python 3; `bitmap_fonts.py`, `check_listing.py` and `store_assets.py` also need Pillow.
 
 ## Tests
 
