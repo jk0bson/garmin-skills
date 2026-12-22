@@ -33,12 +33,12 @@ The simulator's Data Fields > Layout menu offers 1, 2, 3 A, 3 B and 4 fields. It
 
 | Data | Guard | Note |
 |---|---|---|
-| Power | `info has :currentPower` | missing on many watches |
+| Power | `info has :currentPower` | missing on 60 of 173 device files, FR165 among them |
 | Training Effect | `info has :trainingEffect` | |
 | Start location | `info has :startLocation` | null indoors |
 | Workout step | `Activity has :getCurrentWorkoutStep` | API 3.2 |
-| Alerts | `WatchUi.DataField has :showAlert` | `WatchUi.DataFieldAlert` view |
-| HR zones | `UserProfile.getHeartRateZones(UserProfile.getCurrentSport())` | needs `UserProfile` permission, 6 bounds |
+| Alerts | `WatchUi.DataField has :showAlert` | `WatchUi.DataFieldAlert` view; declare the `DataFieldAlert` permission: without it, in the simulator (FR165, timer stopped), the call raised no error but the alert was never drawn |
+| HR zones | `UserProfile.getHeartRateZones(UserProfile.getCurrentSport())` | needs `UserProfile` permission, 6 bounds (simulator, FR165) |
 
 ## Workout heart-rate targets
 
@@ -46,7 +46,8 @@ The simulator's Data Fields > Layout menu offers 1, 2, 3 A, 3 B and 4 fields. It
 
 ## Values that are not there
 
-Steps, fat or carbohydrate burned and the next alarm time are not available to a data field. Do not promise them.
+- Fat and carbohydrate burned: no field in `Activity.Info` (SDK docs). The next alarm's time: only the number of alarms (`DeviceSettings.alarmCount`). Do not promise them.
+- `Activity.Info` has no steps, but the day's steps and calories can be read with `ActivityMonitor.getInfo()` from a data field (the call works in the simulator on FR165, which returned 0; not checked on a watch). They count since midnight, not since the start of the activity.
 
 ## Derived metrics that held up
 
@@ -57,12 +58,12 @@ Steps, fat or carbohydrate burned and the next alarm time are not available to a
 
 ## All-day data (watch faces)
 
-`ActivityMonitor.getInfo()` and `UserProfile.getProfile()` (seen on Instinct 3 by another developer, not verified here):
+`ActivityMonitor.getInfo()` and `UserProfile.getProfile()` (units from the SDK docs; `birthYear` 0 was seen on Instinct 3 by another developer, not verified here):
 - `distance` is in centimeters, `weight` in grams.
 - `birthYear` can be 0: treat it as not set.
 - A heart-rate history sample of 255 (`ActivityMonitor.INVALID_HR_SAMPLE`) means no reading; it is not `null`.
 - Every field can be `null`, and newer ones are missing on old watches: guard with `has`.
 
-Complications (seen in Crystal Face, not verified here):
-- Recovery time comes in **minutes**, not seconds.
-- The steps and floors complications have no goal: read the goal from `ActivityMonitor`.
+Complications:
+- Recovery time comes in **minutes**, not seconds (SDK docs).
+- The steps and floors complications have no goal: read the goal from `ActivityMonitor` (seen in Crystal Face, not verified here).

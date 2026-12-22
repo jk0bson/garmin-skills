@@ -19,7 +19,7 @@ With a `BehaviorDelegate`, a tap on the screen arrives as `onSelect`, the same a
 
 ## Guard every optional field with `has`
 
-`info.currentPower`, `info.trainingEffect`, `info.startLocation` and newer APIs do not exist on every device. Reading one where it is missing crashes with "Could not find symbol". Write `(info has :currentPower) ? info.currentPower : null`, and `Activity has :getCurrentWorkoutStep` for module functions.
+`info.currentPower`, `info.trainingEffect`, `info.startLocation` and newer APIs do not exist on every device. Reading one where it is missing crashes with "Could not find symbol" (seen in the simulator on FR165, which has no `currentPower`; 60 of the 173 device files lack it). Write `(info has :currentPower) ? info.currentPower : null`, and `Activity has :getCurrentWorkoutStep` for module functions.
 
 ## Treat every sensor value as hostile
 
@@ -51,7 +51,7 @@ Without `version="x.y.z"` on `iq:application`, the store picks a version on its 
 
 ## Respect the memory budget
 
-A data field gets 256 KB on some watches and 128 KB on others, down to 32 KB on old devices; read each device's limit in its `compiler.json`. Bitmap fonts and buffers count. Measure with `System.getSystemStats().usedMemory` in a test copy ([memory-and-api.md](memory-and-api.md)).
+A data field gets 256 KB on some watches and 128 KB on others, down to 16 KB on old devices; read each device's limit in its `compiler.json`. Bitmap fonts and buffers count. Measure with `System.getSystemStats().usedMemory` in a test copy ([memory-and-api.md](memory-and-api.md)).
 
 ## Pre-flight check
 

@@ -122,3 +122,22 @@ def test_strings_read_only(tmp_path):
     r = cmd(bad)
     assert r.returncode == 1 and "~" in r.stdout
     assert snap() == before
+
+
+@pytest.mark.parametrize("family, sizes", [("round-240x240", [240]), ("rectangle-240x240", []), ("semioctagon-176x176", [])])
+def test_only_round_watches_get_a_round_folder(tmp_path, family, sizes):
+    """Venu Sq (240x240) and Instinct 2 (176x176) have a square resolution but are not round"""
+    size = int(family.split("x")[-1])
+    proj, dev = make_project(tmp_path, "watch", size)
+    (dev / "watch" / "compiler.json").write_text(f'{{"deviceFamily": "{family}", "resolution": {{"width": {size}, "height": {size}}}}}')
+    assert bf.screen_sizes(str(proj), str(dev)) == sizes
+
+
+@pytest.mark.parametrize("path", ["C:/fonts/no.ttf", "C:\\fonts\\no.ttf"])
+def test_font_spec_accepts_a_windows_path(tmp_path, monkeypatch, path):
+    proj, dev = make_project(tmp_path)
+    seen = []
+    monkeypatch.setattr(bf, "build", lambda out, name, ttf, size, chars, track: seen.append((name, ttf, chars)))
+    monkeypatch.setattr(sys, "argv", ["x", "--project", str(proj), "--devices", str(dev), "--font", f"big:{path}:96:0:0123:.-"])
+    bf.main()
+    assert set(seen) == {("big", path, "0123:.-")}

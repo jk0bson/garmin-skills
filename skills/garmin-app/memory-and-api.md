@@ -5,24 +5,24 @@ Each device's `compiler.json` (in the SDK's `Devices` folder) gives its limits u
 | Type | Recent watches | Exceptions |
 |---|---|---|
 | Watch face | 128 | 48–96 on old watches |
-| Data field | 256 (e.g. FR165/265/965, vívoactive 5, Venu 3) | 128 on e.g. fēnix 8, fēnix 9 Pro, Enduro 3, FR970, Instinct 3 AMOLED; 32 on old watches |
+| Data field | 256 (e.g. FR165/265/965, vívoactive 5, Venu 3) | 128 on e.g. fēnix 8, fēnix 9 Pro, Enduro 3, FR970, Instinct 3 AMOLED; 16 or 32 on old watches |
 | App | 768 | 512 on FR255 and FR255S |
-| Background task | 64 | |
-| Glance | 64 | |
+| Background task | 64 | 32 on 74 of the 173 device files (Edge, Instinct 2 and 3 Solar, fēnix 6 and older) |
+| Glance | 64 | 32 on 30 of them (e.g. FR945, FR245 Music) |
 
 ## Background and network
 
 - Background events at most every 5 minutes, 30 seconds each; a watch face only while it is active.
-- Internet through `Communications.makeWebRequest`, over the phone's Bluetooth or Wi-Fi (SDK docs; Wi-Fi not verified here). A data field can call it directly with the `Communications` permission: a request from `compute` came back 200 with its data (verified in the simulator on FR165, SDK 9.2; not on a watch). A watch face needs a background task: the SDK ties its `Communications` permission to `Background`. Error codes and request rules: [network.md](network.md).
-- Some watches give a background task only 32 KB: keep what it holds and returns small, and measure it on those watches (seen in Tesla-Link, not verified here).
+- Internet through `Communications.makeWebRequest`, over the phone's Bluetooth or Wi-Fi (SDK docs; Wi-Fi not verified here). A data field can call it directly with the `Communications` permission: a request from `compute` came back 200 with its data (verified in the simulator on FR165, SDK 9.2; not on a watch). A watch face must do it in a background task: its build fails without the `Background` permission, and touching the module from `onUpdate`, even with `Toybox has :Communications`, crashes the face with "Module 'Toybox.Communications' not available to 'Watch Face'", which `try` does not catch (simulator, FR165). Error codes and request rules: [network.md](network.md).
+- Where a background task has only 32 KB, keep what it holds and returns small, and measure it on those watches.
 
 ## Watch faces
 
 - Garmin data (Body Battery, recovery, sunrise and sunset) comes from `Toybox.Complications` with the `ComplicationSubscriber` permission. The weather location can be empty on a real watch; sunrise/sunset complications are the reliable source (verified on FR165).
-- `Activity.getActivityInfo()` is `null` in a watch face almost all the time (no activity running): read all-day data from `ActivityMonitor` and `SensorHistory` (seen on Instinct 3 by another developer, not verified here).
-- A watch face cannot read HRV status, training load, training readiness or sleep duration. Training Status (API 4.2) and Sleep Score (API 6.0.2) exist only as complications, and `subscribeToUpdates` returns `false` on a watch that does not publish them. Do not promise the rest (seen on Instinct 3 by another developer, not verified here).
+- `Activity.getActivityInfo()` is `null` in a watch face almost all the time (no activity running): read all-day data from `ActivityMonitor` and `SensorHistory` (seen on Instinct 3 by another developer, not verified here). The simulator returns an object there, so it hides a missing `null` check.
+- A watch face cannot read HRV status, training load, training readiness or sleep duration. Training Status (API 4.2) and Sleep Score (API 6.0.2) exist only as complications, and `subscribeToUpdates` returns `false` on a watch that does not publish them. Do not promise the rest: the SDK 9.2 docs list no complication for HRV, training load or readiness.
 - `System.getSystemStats().usedMemory` counts only the heap, not bitmaps: ephemera read 27.5 KB of 126.8 KB on fr255s (218 px) and on fēnix 9 Pro 51 mm (466 px) whichever engraving, frame or font was loaded. Bitmaps live in the graphics pool, which no API reports; read the simulator's memory view or test on a real watch (verified in the simulator).
-- AMOLED always-on (`onEnterSleep`): at most about 10 % of pixels lit, nothing fixed for more than about 3 minutes; shift a few pixels every minute. `onPartialUpdate` (seconds) exists only on MIP screens. Check with the simulator's File > View Screen Heat Map.
+- AMOLED always-on (`onEnterSleep`): on the original Venu, at most 10 % of pixels lit and none for more than 3 minutes, or the screen turns off. From Venu 2 on there is no time limit, and the SDK docs disagree on the 10 %: of the screen's luminance (AMOLED FAQ) or of its pixels (UX guidelines). Staying under 10 % of pixels and shifting a few pixels every minute satisfies all of them. `onPartialUpdate` (seconds) exists only on MIP screens. Check with the simulator's File > View Screen Heat Map.
 
 ## Activity recording
 
@@ -32,7 +32,7 @@ Each device's `compiler.json` (in the SDK's `Devices` folder) gives its limits u
 
 ## Does this watch have the API?
 
-`Devices/<id>/<id>.api.debug.xml` (next to `compiler.json`) lists every symbol the device exposes: `grep -c WatchFaceConfig ".../Devices/fr165/fr165.api.debug.xml"`. A name that appears only in documentation text, with no function entry, is not there. Still guard with `has` at run time.
+`Devices/<id>/<id>.api.debug.xml` (next to `compiler.json`) lists every symbol the device exposes. Search the function entries, not the plain name, which also appears in documentation text: `grep -c '<functionEntry[^>]*parent="WatchFaceConfig"' .../fr165.api.debug.xml` gives 0 on FR165, where `has` is false at run time too, while a plain `grep -c WatchFaceConfig` gives 2. Still guard with `has` at run time.
 
 ## Settings
 
@@ -42,8 +42,8 @@ Each device's `compiler.json` (in the SDK's `Devices` folder) gives its limits u
 | `settings.xml` + Properties | the phone (Garmin Connect) | every watch |
 | `AppBase.getSettingsView` + `Menu2` | your own menu on the watch | same Properties; watch faces and data fields |
 
-Properties, from the SDK docs, not verified here:
-- `Properties.getValue` throws on a key that `properties.xml` does not declare.
+Properties, from the SDK docs unless noted:
+- `Properties.getValue` throws on a key that `properties.xml` does not declare; `try` catches it. With no `properties.xml` in the project at all, the same call crashes and `try` does not help (both seen in the simulator on FR165).
 - A background task can read Properties but not `setValue` them.
 - `type="number"` is 32-bit: use `type="long"` for timestamps.
 - User settings go in Properties, internal state in `Application.Storage`.

@@ -42,10 +42,10 @@ class MyDelegate extends WatchUi.InputDelegate {
 
 ## Watch face touch
 
-In a watch face, `WatchFaceDelegate.onPress(evt)` gets the touch. Find the complication under `evt.getCoordinates()` and open Garmin's own widget with `Complications.exitTo(id)` inside a `try` (seen in Crystal Face, not verified here).
+In a watch face, `WatchFaceDelegate.onPress(evt)` is called on a touch **and hold**, not on a tap (SDK docs). Find the complication under `evt.getCoordinates()` and open Garmin's own widget with `Complications.exitTo(id)` inside a `try` (the SDK's Complications guide does the same; not run here).
 
 ## Vibration and sound
 
-Not every watch vibrates or beeps: test `Attention has :vibrate` and `Attention has :playTone` before calling them (seen in Tesla-Link, not verified here).
+Not every watch vibrates or beeps: test `Attention has :vibrate` and `Attention has :playTone` before calling them: 27 of the 173 device files have no `vibrate` (Edge, mostly) and 25 no `playTone` (Venu Sq, Venu 2). The SDK docs do not list watch faces among the app types that can use `Attention`.
 - Swipes: `onSwipe(evt)` with `evt.getDirection() == WatchUi.SWIPE_LEFT` (next page) or `SWIPE_RIGHT` (previous). Verified on FR165 in the simulator; `onFlick` takes the same call and compiles, but the simulator never fired it, so it is unverified.
 - On touch watches, draw one button per action and test only its circle; a reset or delete button shows only while the timer is paused (`timer timer timer!`), so a wet finger cannot wipe a running timer.

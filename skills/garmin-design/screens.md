@@ -14,7 +14,7 @@
 | 454 | AMOLED | fēnix 8 47 mm |
 | 466 | AMOLED | fēnix 9 Pro 51 mm |
 
-Other watches share one of these sizes and the same resources folder (`resources-round-WxH`), so these nine cover the layout. Touch-only watches (vívoactive, Venu) still need an input check (`garmin-app`).
+Other watches share one of these sizes and the same resources folder (`resources-round-WxH`), so these nine cover the layout of round watches from 218 px up. **Not covered:** the older 208 px round watches (Forerunner 45 and 55, Swim 2) and everything that is not round: Instinct Solar and Instinct 2 (cut corners, 156 to 176 px), Venu Sq, Venu X1, Edge. A square resolution does not mean a round screen: read `deviceFamily` in `compiler.json`. Touch-only watches (vívoactive, Venu) still need an input check (`garmin-app`).
 
 ## Usable width on a round screen
 

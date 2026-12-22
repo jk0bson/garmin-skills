@@ -5,7 +5,7 @@ description: Designs and reviews what a Garmin watch screen shows, covering roun
 
 # Garmin screen design
 
-This skill makes one design read well on every round Garmin screen, from a 218 px MIP Forerunner to a 466 px AMOLED fēnix. A screen that looks right on one watch is only a first draft.
+This skill makes one design read well on round Garmin screens, from a 218 px MIP Forerunner to a 466 px AMOLED fēnix. A screen that looks right on one watch is only a first draft.
 
 Monkey C behavior belongs to `garmin-app`. Capturing screens belongs to `garmin-simulator`.
 
@@ -19,7 +19,7 @@ AMOLED fonts are taller than MIP fonts at the same nominal size. Position with f
 
 ## Use your own bitmap fonts for numbers that matter
 
-System fonts differ per watch and many small screens have no vector fonts. Generate a BMFont `.fnt` + `.png` per screen size with only the characters you draw, store the glyph coverage in the color AND the alpha channel or nothing is antialiased on the watch, and trim the line height to the glyphs ([fonts.md](fonts.md)).
+System fonts differ per watch and `Graphics.getVectorFont` is missing from 118 of the 173 device files (Forerunner 255S among them). Generate a BMFont `.fnt` + `.png` per screen size with only the characters you draw, store the glyph coverage in the color AND the alpha channel or nothing is antialiased on the watch, and trim the line height to the glyphs ([fonts.md](fonts.md)).
 
 ## Keep accents out of fonts you center
 
@@ -39,7 +39,7 @@ MIP screens show 64 colors, channel values 00/55/AA/FF only. The compiler rounds
 
 ## Draw arcs with `drawArc`
 
-Arcs built from polygons look hand-drawn on a real watch. `dc.drawArc` is smooth. Angle 0 is at 3 o'clock, not at noon, and `ARC_CLOCKWISE` / `ARC_COUNTER_CLOCKWISE` picks the direction (SDK 9.2 docs). On AMOLED, call `dc.setAntiAlias(true)` first, guarded by `dc has :setAntiAlias`; it does not work on a `BufferedBitmap` with a palette (SDK docs, not verified here). An arc from an angle to itself draws a full circle: guard zero-length arcs. Pass whole-degree angles: SDK 9.2 types them `Numeric`, but Float angles were truncated in a segmented ring (seen on Instinct 3 by another developer, not verified here).
+Arcs built from polygons look hand-drawn on a real watch. `dc.drawArc` is smooth. Angle 0 is at 3 o'clock, not at noon, and `ARC_CLOCKWISE` / `ARC_COUNTER_CLOCKWISE` picks the direction (SDK 9.2 docs). On AMOLED, call `dc.setAntiAlias(true)` first, guarded by `dc has :setAntiAlias`; it does not work on a `BufferedBitmap` with a palette (SDK docs). An arc from an angle to itself draws a full circle: guard zero-length arcs. Pass whole-degree angles: the type is `Numeric`, but every parameter is truncated towards zero (SDK docs), which opens gaps in a segmented ring.
 
 ## Draw text on a transparent background
 

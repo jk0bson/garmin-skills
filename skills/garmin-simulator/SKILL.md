@@ -27,7 +27,7 @@ Without data, a data field shows `--`. Use Simulation > Activity Data: "Data Sim
 
 ## Fix the simulator's heart-rate zones
 
-The simulator's default Running zones were 128–255 bpm, so 152 bpm showed as zone 1. Set realistic zones in Settings > Set User Profile before judging zone colors.
+The simulator's Running zones were once 128–255 bpm, so 152 bpm showed as zone 1; later they read 98 to 185. They are whatever its user profile holds. Set realistic zones in Settings > Set User Profile before judging zone colors.
 
 ## Clear stored settings between runs
 

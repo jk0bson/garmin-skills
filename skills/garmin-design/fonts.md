@@ -2,7 +2,7 @@
 
 ## Why
 
-System fonts change between watches, and small MIP screens have no vector fonts. A bitmap font makes numbers look the same everywhere and lets you pick the typeface.
+System fonts change between watches, and many have no vector fonts (`Graphics.getVectorFont` is missing on Forerunner 255S, present on fēnix 7S). A bitmap font makes numbers look the same everywhere and lets you pick the typeface.
 
 ## How
 

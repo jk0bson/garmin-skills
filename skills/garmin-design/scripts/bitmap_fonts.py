@@ -103,9 +103,10 @@ def screen_sizes(project, devices):
         if not os.path.exists(path):
             raise SystemExit(f"device '{d}' is not downloaded: {path} missing (use the SDK Manager)")
         with open(path, encoding="utf-8") as f:
-            r = json.load(f)["resolution"]
-        if r["width"] == r["height"]:
-            sizes.add(r["width"])
+            info = json.load(f)
+        # a square resolution is not enough: Venu Sq is 240x240 and Instinct 2 is 176x176, neither is round
+        if info.get("deviceFamily", "round-").startswith("round-"):
+            sizes.add(info["resolution"]["width"])
         else:
             skipped.append(d)
     if skipped:
@@ -160,7 +161,10 @@ def main():
         sys.exit(1 if check_strings(args.strings, fonts, args.ids) else 0)
     fonts = []
     for spec in args.font:
-        name, ttf, em, track, chars = spec.split(":", 4)
+        m = re.fullmatch(r"([^:]+):((?:[A-Za-z]:[\\/])?[^:]+):(\d+):([^:]+):(.+)", spec, re.S)   # the path may start with C:\
+        if not m:
+            ap.error(f"--font {spec!r}: use name:path.ttf:em:tracking:characters")
+        name, ttf, em, track, chars = m.groups()
         fonts.append((name, ttf, int(em), chars, float(track)))
 
     def build_all(out, screen):

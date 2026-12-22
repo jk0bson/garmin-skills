@@ -4,7 +4,9 @@
 
 Agent skills for building Garmin **Connect IQ** apps, watch faces and data fields in Monkey C, and for getting them onto the Connect IQ Store.
 
-Everything here comes from shipping real apps — a running data field, two watch faces, sport scorekeepers, a sauna timer — on 66 round watches from the 218 px Forerunner 255S to the 466 px fēnix 9 Pro. Each rule exists because a bug, a rejected upload or a bad screenshot taught it. What was not verified on a watch says so.
+Everything here comes from shipping real apps — a running data field, two watch faces, sport scorekeepers, a sauna timer — on 66 round watches from the 218 px Forerunner 255S to the 466 px fēnix 9 Pro. Most rules exist because a bug, a rejected upload or a bad screenshot taught them. Others come from Garmin's SDK docs or from other developers' code, and say so, as does anything not verified here. "Verified on" a model means that model in the simulator, unless the rule says it was a real watch.
+
+Scope: **round watches from 218 px up**. Instinct Solar, Venu Sq, Venu X1 and Edge are not covered by the design rules.
 
 ## Skills
 
