@@ -21,6 +21,7 @@ monkeyc -f monkey.jungle -o app.iq -y developer_key -e -r -w   # wait for "N OUT
 - Keep each test to a few comparisons. One long condition mixing nullable values made `monkeyc -t` run out of Java heap; more memory did not help, splitting did.
 - Cast a nullable result before comparing: `var v = Logic.f(x) as Float;`.
 - Test the edge cases the watch will meet: `null`, zero, negative distance, absurd grade, 10-hour durations, imperial units.
+- Never run two `monkeyc` at once in the same project folder: both can die with "A critical error has occurred" (seen twice in three tries, SDK 9.2; each build alone passed). Build in turn, or one copy of the folder per device.
 - A failing build prints a Java stack trace: read the first non-`at` line.
 - Compiling is not testing. Also run the field in the simulator on one device per screen size (`garmin-simulator`).
 

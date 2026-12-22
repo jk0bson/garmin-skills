@@ -4,12 +4,15 @@ Verified in the simulator on vívoactive 5, FR165, fēnix 7 Pro and Venu 4.
 
 ## The bug
 
-`WatchUi.BehaviorDelegate` maps a screen tap to `onSelect()`, which is also START. `onTap()` is never reached, even when overridden. On watches without UP/DOWN buttons (vívoactive 5/6, Venu 4) every tap or drop of water on the screen started or paused the session.
+`WatchUi.BehaviorDelegate` maps a screen tap to `onSelect()`, which is also START. When `onSelect()` returns `true`, as any handler that acts on START does, `onTap()` is never reached, even when overridden. On watches without UP/DOWN buttons (vívoactive 5/6, Venu 4) every tap or drop of water on the screen started or paused the session.
+
+Returning `false` from `onSelect()` lets the event through: a tap then reaches `onTap()` and START reaches `onKey()` (verified in the simulator on FR165 for the tap, vívoactive 5 for both, SDK 9.2). But `onSelect()` itself cannot tell a tap from START, so it must do nothing; an `InputDelegate` avoids the trap.
 
 ## The fix
 
 ```monkeyc
 class MyDelegate extends WatchUi.InputDelegate {
+    function initialize() { InputDelegate.initialize(); }   // without it, monkeyc -w warns
     function onKey(evt as WatchUi.KeyEvent) as Boolean {
         switch (evt.getKey()) {
             case WatchUi.KEY_ENTER: return start();     // START button

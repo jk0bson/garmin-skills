@@ -1,6 +1,6 @@
 # Web requests
 
-`Communications.makeWebRequest` goes through the phone. Everything below is from Tesla-Link, a connected app on 80+ watches, except the codes, read in the SDK 9.2 docs.
+`Communications.makeWebRequest` usually goes through the phone; which app types may call it is in [memory-and-api.md](memory-and-api.md). Everything below is from Tesla-Link, a connected app on 80+ watches, except the codes, read in the SDK 9.2 docs.
 
 ## Error codes (SDK 9.2)
 

@@ -10,7 +10,7 @@ Everything here comes from shipping real apps — a running data field, two watc
 
 | Skill | What it does |
 |---|---|
-| [**garmin-app**](skills/garmin-app/SKILL.md) | Writes and reviews Monkey C that survives real watches: **touch vs button input**, **optional `Activity.Info` fields**, **data field layouts**, **sensor edge cases**, **settings**, **memory limits** and **unit tests that compile**. |
+| [**garmin-app**](skills/garmin-app/SKILL.md) | Writes and reviews Monkey C that survives real watches: **touch vs button input**, **optional `Activity.Info` fields**, **data field layouts**, **sensor edge cases**, **settings**, **memory limits**, **unit tests that compile**, and **what to install and how to start from nothing**. |
 | [**garmin-design**](skills/garmin-design/SKILL.md) | Makes one design read well on **nine screen sizes**, with **AMOLED and 64-color MIP palettes**, **bitmap fonts**, **labels that fit in every language**, smooth **arcs** and **icons**. |
 | [**garmin-simulator**](skills/garmin-simulator/SKILL.md) | Drives the Connect IQ simulator on macOS: **menus and buttons**, **data field layouts**, **heart-rate zones**, **FIT playback of a realistic run**, **multi-device audits** and **store captures**. |
 | [**garmin-store**](skills/garmin-store/SKILL.md) | Prepares a listing that passes the upload form first time: **limits**, **descriptions**, **composed 900×900 images**, **GIF first**, **categories**, **free vs paid** and **reviews**. |

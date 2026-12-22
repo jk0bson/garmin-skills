@@ -1,6 +1,6 @@
 ---
 name: garmin-app
-description: Writes and reviews Garmin Connect IQ apps, watch faces and data fields in Monkey C, covering touch and button input, optional Activity.Info fields, data field layouts, sensor edge cases, settings, memory limits, watch face complications and always-on rules, background tasks and unit tests that compile. Use when writing, fixing or reviewing Monkey C code (.mc files, manifest.xml, monkey.jungle, Toybox APIs) for a Garmin watch app, WatchFace or DataField.
+description: Writes and reviews Garmin Connect IQ apps, watch faces and data fields in Monkey C, covering touch and button input, optional Activity.Info fields, data field layouts, sensor edge cases, settings, memory limits, watch face complications and always-on rules, background tasks, unit tests that compile, and installing the SDK or starting a new project. Use when setting up Connect IQ, or when writing, fixing or reviewing Monkey C code (.mc files, manifest.xml, monkey.jungle, Toybox APIs) for a Garmin watch app, WatchFace or DataField.
 ---
 
 # Garmin apps in Monkey C
@@ -9,9 +9,13 @@ This skill writes and reviews Connect IQ code that survives real watches: touch 
 
 Screens, fonts and colors belong to `garmin-design`. Driving the simulator belongs to `garmin-simulator`. The store listing belongs to `garmin-store`.
 
+## Start from a checked toolchain
+
+Before the first build, check Java, the SDK, the watches and the signing key; then start from the smallest project that runs ([setup.md](setup.md)). When a rule, the docs and your memory disagree, build a ten-line probe and read what it prints.
+
 ## Never use BehaviorDelegate on touch watches
 
-With a `BehaviorDelegate`, a tap on the screen arrives as `onSelect`, the same as START, and `onTap` is never called even when overridden. Water on the screen in the shower paused and started sauna sessions on vívoactive and Venu. Use a `WatchUi.InputDelegate`: `onKey` for `KEY_ENTER` (START), `KEY_ESC` (BACK), `KEY_UP`, `KEY_DOWN`, `KEY_MENU`, and handle or swallow `onTap`, `onSwipe`, `onFlick`, `onDrag` and `onHold` yourself ([input.md](input.md)).
+With a `BehaviorDelegate`, a tap on the screen arrives as `onSelect`, the same as START, and `onTap` is not called once `onSelect` returns `true`. Water on the screen in the shower paused and started sauna sessions on vívoactive and Venu. Use a `WatchUi.InputDelegate`: `onKey` for `KEY_ENTER` (START), `KEY_ESC` (BACK), `KEY_UP`, `KEY_DOWN`, `KEY_MENU`, and handle or swallow `onTap`, `onSwipe`, `onFlick`, `onDrag` and `onHold` yourself ([input.md](input.md)).
 
 ## Guard every optional field with `has`
 

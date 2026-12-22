@@ -8,6 +8,20 @@ open "$SDK/ConnectIQ.app"; sleep 8
 
 The process is called `simulator` for System Events. The same `current-sdk.cfg` lives in `%APPDATA%\Garmin\ConnectIQ\` on Windows and `~/.Garmin/ConnectIQ/` on Linux (not verified here).
 
+## Run and read, without taking the screen
+
+`System.println` is the most reliable way to know what happened: it lands in `run.log`. Wait for a line your app prints, not for a fixed time.
+
+```sh
+pgrep -x simulator >/dev/null || { open -g "$SDK/ConnectIQ.app"; sleep 5; }      # -g: stays behind the user's windows
+"$SDK/monkeydo" app.prg fr165 > run.log 2>&1 &
+for i in $(seq 40); do grep -q READY run.log && break; sleep 1; done; cat run.log   # READY: printed by the app in onUpdate
+```
+
+- `osascript is not allowed assistive access (-1719)`: the program running the shell lacks the Accessibility permission in System Settings, so no menu, key or click below will work. Only the user can grant it; ask, do not look for a way around.
+- With a computer-use tool that clicks inside one window in the background, ask for access to `com.garmin.connectiq.simulator`, take a screenshot, click the watch screen or a button, then read `run.log`. Taps and START arrived that way with no Accessibility permission for the shell (verified on FR165 and vívoactive 5).
+- Close the simulator at the end if you started it.
+
 ## Menus
 
 ```sh
