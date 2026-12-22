@@ -1,6 +1,6 @@
 # Input on touch and button watches
 
-Verified in the simulator on vívoactive 5, FR165, fēnix 7 Pro and Venu 4.
+Verified in the simulator on vívoactive 5, FR165, fēnix 7 Pro and Venu 4. The tap-to-`onSelect` bug was seen again on FR165 in the Linux simulator (SDK 9.3.1).
 
 ## The bug
 
