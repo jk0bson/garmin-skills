@@ -37,7 +37,7 @@ The simulator's Data Fields > Layout menu offers 1, 2, 3 A, 3 B and 4 fields. It
 | Training Effect | `info has :trainingEffect` | |
 | Start location | `info has :startLocation` | null indoors |
 | Workout step | `Activity has :getCurrentWorkoutStep` | API 3.2 |
-| Alerts | `WatchUi.DataField has :showAlert` | `WatchUi.DataFieldAlert` view; declare the `DataFieldAlert` permission: without it, in the simulator (FR165, timer stopped), the call raised no error but the alert was never drawn |
+| Alerts | `WatchUi.DataField has :showAlert` | `WatchUi.DataFieldAlert` view; needs the `DataFieldAlert` permission: without it the call raises no error and nothing appears. The user must also enable the app's alerts in the activity's settings; to test, use the simulator's Data Fields > Enable Alert (greyed out without the permission), then start the timer (simulator, FR165) |
 | HR zones | `UserProfile.getHeartRateZones(UserProfile.getCurrentSport())` | needs `UserProfile` permission, 6 bounds (simulator, FR165) |
 
 ## Workout heart-rate targets
